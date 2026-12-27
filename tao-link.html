@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Công Cụ Tạo Link Thiệp Mời — Xuân Tú &amp; Hồng Lan</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%231c1a18'/%3E%3Ccircle cx='32' cy='32' r='27' fill='none' stroke='%239a8063' stroke-width='1.2'/%3E%3Ctext x='32' y='38' text-anchor='middle' font-family='Georgia,serif' font-size='18' fill='%23faf8f5'%3ET%26amp;L%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cormorant+Infant:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=15" />
+  <style>
+    .tool-wrap { max-width: 900px; margin: 0 auto; padding: 4rem 1.25rem 5rem; }
+    .tool-card { background: var(--paper); border: 1px solid var(--line-dark); padding: clamp(1.6rem, 4vw, 2.6rem); margin-bottom: 1.8rem; }
+    .tool-hint { font-size: .84rem; color: var(--muted); margin-top: .25rem; }
+    .guest-results { display: grid; gap: .9rem; margin-top: 1.2rem; }
+    .guest-row {
+      background: var(--bg); border: 1px solid var(--line);
+      padding: 1rem 1.15rem;
+      display: grid; grid-template-columns: 1fr auto; gap: 1rem; align-items: center;
+    }
+    .guest-row-title { font-family: var(--serif); font-size: 1.38rem; font-weight: 600; color: var(--ink); }
+    .guest-row-url {
+      font-size: .8rem; color: var(--muted); word-break: break-all; margin-top: .2rem;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    }
+    .guest-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .guest-actions .btn-editorial { padding: .55rem .9rem; font-size: .68rem; }
+    .tool-toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .8rem; margin-bottom: .8rem; }
+    @media (max-width: 680px) {
+      .guest-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="tool-wrap">
+    <div class="ed-head">
+      <div class="monogram-ring" aria-hidden="true"><span>T</span><em>&amp;</em><span>L</span></div>
+      <p class="micro-label">GUEST INVITATION GENERATOR</p>
+      <h1 class="serif-title">Tạo Link Thiệp Mời Cá Nhân Hoá</h1>
+      <p class="ed-quote">Tự động mã hoá tên khách mời (kể cả ký tự &amp; và dấu tiếng Việt) để gửi qua Zalo, Messenger hoặc SMS.</p>
+    </div>
+
+    <div class="tool-card ed-form">
+      <label class="ed-field">
+        <span>ĐỊA CHỈ WEBSITE THIỆP CƯỚI (BASE URL)</span>
+        <input id="baseUrl" type="url" placeholder="https://ten-mien-cua-ban.netlify.app/" />
+        <small class="tool-hint">Khi đưa thiệp lên mạng (Netlify / Vercel / GitHub Pages), dán đường dẫn trang chủ vào đây.</small>
+      </label>
+
+      <label class="ed-field">
+        <span>DANH SÁCH KHÁCH MỜI (MỖI DÒNG 1 KHÁCH — CÓ THỂ COPY TỪ EXCEL)</span>
+        <textarea id="guestInput" rows="6" placeholder="Anh Tuấn & Chị Mai&#10;Gia đình Chú Hùng&#10;Bạn Minh Anh&#10;Em Thảo Nguyên"></textarea>
+      </label>
+
+      <label class="ed-field">
+        <span>MẪU LỜI NHẮN KÈM LINK (DÙNG {ten} VÀ {link})</span>
+        <textarea id="msgTemplate" rows="3">Trân trọng kính mời {ten} đến dự buổi tiệc cưới của Xuân Tú & Hồng Lan vào Chủ Nhật, 17.01.2027 tại Diamond Place. Xem thiệp mời & xác nhận tham dự tại: {link}</textarea>
+      </label>
+    </div>
+
+    <div class="tool-card">
+      <div class="tool-toolbar">
+        <div>
+          <span class="micro-label">DANH SÁCH LINK ĐÃ TẠO (<span id="guestCount">0</span> KHÁCH)</span>
+        </div>
+        <div class="guest-actions">
+          <button id="exportCsvBtn" type="button" class="btn-editorial btn-outline">TẢI FILE EXCEL (.CSV)</button>
+          <a href="index.html" class="btn-editorial btn-outline">VỀ TRANG THIỆP &rarr;</a>
+        </div>
+      </div>
+      <div id="results" class="guest-results"></div>
+    </div>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      const baseInput = document.getElementById("baseUrl");
+      const guestInput = document.getElementById("guestInput");
+      const tplInput = document.getElementById("msgTemplate");
+      const resultsEl = document.getElementById("results");
+      const countEl = document.getElementById("guestCount");
+      const toastEl = document.getElementById("toast");
+
+      // Tự nhận diện URL gốc hiện tại
+      const defaultBase = location.href.replace(/\/tao-link\.html.*$/i, "/");
+      baseInput.value = localStorage.getItem("wedding_base_url") || defaultBase;
+      guestInput.value = localStorage.getItem("wedding_guest_list") || "Anh Tuấn & Chị Mai\nGia đình Chú Hùng\nBạn Minh Anh";
+
+      const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+      function toast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(toast._t);
+        toast._t = setTimeout(() => toastEl.classList.remove("show"), 2200);
+      }
+
+      function buildUrl(base, name) {
+        const cleanBase = (base.trim() || defaultBase).replace(/\/+$/, "");
+        const sep = cleanBase.includes("?") ? "&" : "/?to=";
+        return cleanBase.endsWith(".html")
+          ? `${cleanBase}?to=${encodeURIComponent(name)}`
+          : `${cleanBase}${sep}${encodeURIComponent(name)}`;
+      }
+
+      function getRows() {
+        const base = baseInput.value;
+        const tpl = tplInput.value;
+        return guestInput.value
+          .split(/\r?\n/)
+          .map((s) => s.trim())
+          .filter(Boolean)
+          .map((name) => {
+            const url = buildUrl(base, name);
+            const message = tpl.replace(/\{ten\}/g, name).replace(/\{link\}/g, url);
+            return { name, url, message };
+          });
+      }
+
+      function render() {
+        localStorage.setItem("wedding_base_url", baseInput.value);
+        localStorage.setItem("wedding_guest_list", guestInput.value);
+        const rows = getRows();
+        countEl.textContent = rows.length;
+        if (!rows.length) {
+          resultsEl.innerHTML = `<p class="tool-hint">Nhập tên khách mời ở ô bên trên để tạo link tự động.</p>`;
+          return;
+        }
+        resultsEl.innerHTML = rows.map((r, idx) => `
+          <div class="guest-row" data-idx="${idx}">
+            <div>
+              <p class="guest-row-title">${esc(r.name)}</p>
+              <p class="guest-row-url">${esc(r.url)}</p>
+            </div>
+            <div class="guest-actions">
+              <button type="button" class="btn-editorial btn-dark" data-act="msg">Copy Lời mời + Link</button>
+              <button type="button" class="btn-editorial btn-outline" data-act="url">Copy Link</button>
+              <a class="btn-editorial btn-outline" href="${esc(r.url)}" target="_blank" rel="noopener">Xem thử &#8599;</a>
+            </div>
+          </div>`).join("");
+      }
+
+      resultsEl.addEventListener("click", async (e) => {
+        const btn = e.target.closest("button[data-act]");
+        if (!btn) return;
+        const idx = +btn.closest(".guest-row").dataset.idx;
+        const row = getRows()[idx];
+        if (!row) return;
+        const text = btn.dataset.act === "msg" ? row.message : row.url;
+        try {
+          await navigator.clipboard.writeText(text);
+          toast(btn.dataset.act === "msg" ? `Đã sao chép lời mời cho ${row.name}` : `Đã sao chép link của ${row.name}`);
+        } catch {
+          prompt("Sao chép nội dung dưới đây:", text);
+        }
+      });
+
+      document.getElementById("exportCsvBtn").addEventListener("click", () => {
+        const rows = getRows();
+        if (!rows.length) return toast("Chưa có danh sách khách để xuất");
+        const csvCell = (v) => `"${String(v).replace(/"/g, '""')}"`;
+        const csv = "\uFEFF" + ["Tên khách mời,Link thiệp cá nhân,Lời nhắn Zalo/Messenger"]
+          .concat(rows.map((r) => [r.name, r.url, r.message].map(csvCell).join(",")))
+          .join("\r\n");
+        const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "danh-sach-link-thiep-moi.csv";
+        a.click();
+      });
+
+      baseInput.addEventListener("input", render);
+      guestInput.addEventListener("input", render);
+      tplInput.addEventListener("input", render);
+      render();
+    })();
+  </script>
+</body>
+</html>

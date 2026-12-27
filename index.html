@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Xuân Tú &amp; Hồng Lan — 17.01.2027</title>
+  <meta name="description" content="Trân trọng kính mời Quý khách đến dự buổi tiệc chung vui cùng gia đình chúng tôi vào Chủ Nhật, 17.01.2027." />
+  <meta property="og:title" content="Thiệp Cưới Xuân Tú &amp; Hồng Lan — 17.01.2027" />
+  <meta property="og:description" content="Trân trọng kính mời Quý khách đến dự buổi tiệc chung vui cùng gia đình chúng tôi vào Chủ Nhật, 17.01.2027." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="images/hero.jpg" />
+  <meta property="og:image:width" content="2400" />
+  <meta property="og:image:height" content="1600" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%231c1a18'/%3E%3Ccircle cx='32' cy='32' r='27' fill='none' stroke='%239a8063' stroke-width='1.2'/%3E%3Ctext x='32' y='38' text-anchor='middle' font-family='Georgia,serif' font-size='18' fill='%23faf8f5'%3ET%26amp;L%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Cormorant+Infant:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=24" />
+</head>
+<body class="locked">
+
+  <!-- ===== MÀN HÌNH MỞ THIỆP (MINIMALIST EDITORIAL COVER) ===== -->
+  <div id="cover" class="cover">
+    <div class="cover-card">
+      <div class="cover-frame">
+        <div class="monogram-ring" aria-hidden="true"><span>T</span><em>&amp;</em><span>L</span></div>
+        <p class="micro-label">WEDDING INVITATION</p>
+        <h1 class="cover-names">
+          <span data-bind="groom.name"></span>
+          <em>&amp;</em>
+          <span data-bind="bride.name"></span>
+        </h1>
+        <div class="hairline-short"></div>
+        <p class="cover-date">SUNDAY &middot; 17 . 01 . 2027</p>
+        <div class="cover-guest-box">
+          <span class="micro-label">CORDIALLY INVITED</span>
+          <strong id="guestName" class="cover-guest-name">Quý khách</strong>
+        </div>
+        <button id="openBtn" class="btn-editorial btn-dark">MỞ THIỆP &rarr;</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== NÚT NHẠC ===== -->
+  <button id="musicBtn" class="music-btn" aria-label="Bật/tắt nhạc" title="Bật / Tắt nhạc" hidden>
+    <span class="music-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+  </button>
+  <audio id="bgMusic" loop preload="auto"></audio>
+
+  <!-- ===== HEADER & MENU HAMBURGER MOBILE ===== -->
+  <header class="site-header" id="siteHeader">
+    <a href="#home" class="header-brand" aria-label="Trang chủ Xuân Tú & Hồng Lan">
+      <span class="brand-monogram">T <em>&amp;</em> L</span>
+      <span class="brand-date">17.01.27</span>
+    </a>
+
+    <nav class="nav-desktop" aria-label="Điều hướng chính">
+      <a href="#home">Trang chủ</a>
+      <a href="#couple">Cặp đôi</a>
+      <a href="#invite">Thông tin tiệc cưới</a>
+      <a href="#gallery">Hình ảnh cưới</a>
+      <a href="#rsvp">RSVP</a>
+      <a href="#wishes">Lưu bút</a>
+      <a href="#gift">Mừng cưới</a>
+    </nav>
+
+    <button id="menuToggle" class="hamburger-btn" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="mobileDrawer">
+      <span class="hamburger-label">MENU</span>
+      <span class="hamburger-lines" aria-hidden="true"><i></i><i></i></span>
+    </button>
+  </header>
+
+  <!-- ===== NGĂN KÉO MENU MOBILE (EDITORIAL DRAWER) ===== -->
+  <div id="mobileDrawer" class="mobile-drawer" aria-hidden="true">
+    <div class="drawer-inner">
+      <p class="micro-label drawer-kicker">MỤC LỤC THIỆP CƯỚI</p>
+      <nav class="drawer-nav" aria-label="Menu di động">
+        <a href="#home"><span>01</span>Trang chủ</a>
+        <a href="#couple"><span>02</span>Cặp đôi</a>
+        <a href="#invite"><span>03</span>Thông tin tiệc cưới</a>
+        <a href="#gallery"><span>04</span>Hình ảnh cưới</a>
+        <a href="#rsvp"><span>05</span>Xác nhận tham dự</a>
+        <a href="#wishes"><span>06</span>Sổ lưu bút</a>
+        <a href="#gift"><span>07</span>Mừng cưới</a>
+      </nav>
+      <div class="drawer-footer">
+        <p class="drawer-couple"><span data-bind="groom.name"></span> <em>&amp;</em> <span data-bind="bride.name"></span></p>
+        <p class="micro-label">CHỦ NHẬT &middot; 17 . 01 . 2027 &middot; TP. HỒ CHÍ MINH</p>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- ===== HERO (VOGUE EDITORIAL MASTHEAD) ===== -->
+    <section id="home" class="hero">
+      <div class="hero-bg" id="heroBg"></div>
+      <div class="hero-content reveal">
+        <p class="micro-label hero-kicker">THE WEDDING OF</p>
+        <h1 class="hero-names">
+          <span data-bind="groom.name"></span>
+          <em>&amp;</em>
+          <span data-bind="bride.name"></span>
+        </h1>
+        <p class="hero-date" id="heroDate"></p>
+      </div>
+    </section>
+
+    <!-- ===== ARCHITECTURAL COUNTDOWN STRIP ===== -->
+    <section class="countdown-strip">
+      <div class="countdown-inner">
+        <div class="cd-intro">
+          <p class="micro-label">SAVE THE DATE</p>
+          <p class="cd-full-date" id="cdSolarLine"></p>
+          <p class="cd-lunar" data-bind="lunarDate"></p>
+        </div>
+        <div class="countdown" id="countdown">
+          <div class="cd-cell"><span id="cd-d">00</span><small>Ngày</small></div>
+          <div class="cd-cell"><span id="cd-h">00</span><small>Giờ</small></div>
+          <div class="cd-cell"><span id="cd-m">00</span><small>Phút</small></div>
+          <div class="cd-cell"><span id="cd-s">00</span><small>Giây</small></div>
+        </div>
+        <div class="cd-action">
+          <a href="#" id="calBtn" class="btn-editorial btn-outline" target="_blank" rel="noopener">+ LƯU LỊCH</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CẶP ĐÔI (EDITORIAL LOOKBOOK) ===== -->
+    <section id="couple" class="section">
+      <div class="ed-head reveal">
+        <p class="micro-label">THE COUPLE</p>
+        <h2 class="serif-title">Chú Rể <em>&amp;</em> Cô Dâu</h2>
+        <p class="ed-quote" data-bind="quote"></p>
+      </div>
+      <div class="couple-cards">
+        <article class="couple-card reveal" id="groomCard"></article>
+        <article class="couple-card reveal" id="brideCard"></article>
+      </div>
+    </section>
+
+    <!-- ===== LỊCH TRÌNH & THÔNG TIN TIỆC CƯỚI ===== -->
+    <section id="invite" class="section section-stone">
+      <!-- Lịch trình tổ chức tiệc: No. 01 Lễ Vu Quy & No. 02 Lễ Thành Hôn -->
+      <div class="ed-head reveal">
+        <p class="micro-label">ITINERARY</p>
+        <h2 class="serif-title">Lịch Trình Hôn Lễ</h2>
+      </div>
+      <div class="ed-events-grid" id="events"></div>
+
+      <!-- Thông tin tiệc cưới: Tiệc Cưới Nhà Gái & Tiệc Cưới Nhà Trai -->
+      <div class="ed-subhead reveal">
+        <p class="micro-label">THE RECEPTION INVITATION</p>
+        <h3 class="serif-subtitle">Thông Tin Tiệc Cưới</h3>
+      </div>
+      <div class="receptions-grid" id="receptions"></div>
+    </section>
+
+    <!-- ===== MỘT SỐ HÌNH ẢNH CƯỚI CỦA CHÚNG MÌNH (10 ẢNH) ===== -->
+    <section id="gallery" class="section section-magazine">
+      <div class="ed-head reveal">
+        <p class="micro-label">WEDDING GALLERY</p>
+        <h2 class="serif-title">Khoảnh Khắc Của Chúng Mình</h2>
+      </div>
+      <div class="mag-meta-bar reveal">
+        <span>XUÂN TÚ &amp; HỒNG LAN</span>
+        <span id="galleryCountMeta">10 PHOTOGRAPHS</span>
+        <span>09 &amp; 17 . 01 . 2027</span>
+      </div>
+      <div class="mag-spread" id="galleryGrid"></div>
+    </section>
+
+    <!-- ===== FORM XÁC NHẬN THAM DỰ (MINIMALIST EDITORIAL RSVP) ===== -->
+    <section id="rsvp" class="section section-stone">
+      <div class="ed-rsvp-card reveal">
+        <div class="ed-rsvp-header">
+          <p class="micro-label">RSVP</p>
+          <h2 class="serif-title">Xác Nhận Tham Dự</h2>
+          <p class="ed-rsvp-desc">
+            Vui lòng xác nhận trước ngày <strong>10.01.2027</strong> để gia đình <span data-bind="groom.name"></span> &amp; <span data-bind="bride.name"></span> chuẩn bị đón tiếp chu đáo nhất.
+          </p>
+        </div>
+
+        <form id="rsvpForm" class="ed-form">
+          <div class="ed-row">
+            <label class="ed-field">
+              <span>HỌ VÀ TÊN *</span>
+              <input name="name" id="rsvpNameInput" placeholder="Nhập họ và tên của bạn" required maxlength="80" />
+            </label>
+            <label class="ed-field">
+              <span>SỐ ĐIỆN THOẠI</span>
+              <input name="phone" type="tel" placeholder="Số điện thoại liên hệ" maxlength="20" />
+            </label>
+          </div>
+
+          <div class="ed-field">
+            <span>BẠN SẼ THAM DỰ TIỆC CỦA CHÚNG MÌNH CHỨ?</span>
+            <div class="ed-radio-group" role="radiogroup" aria-label="Bạn sẽ tham dự tiệc của chúng mình chứ?">
+              <label class="ed-radio-pill">
+                <input type="radio" name="attend" value="yes" checked />
+                <span>Sẽ tham dự</span>
+              </label>
+              <label class="ed-radio-pill">
+                <input type="radio" name="attend" value="no" />
+                <span>Rất tiếc, mình bận</span>
+              </label>
+            </div>
+          </div>
+
+          <div id="rsvpAttendDetails" class="rsvp-details">
+            <div class="ed-row ed-row-3">
+              <label class="ed-field">
+                <span>SỰ KIỆN</span>
+                <select name="event" id="rsvpEventSelect">
+                  <option value="Tiệc cưới nhà gái (09/01)">Tiệc cưới nhà gái (09/01)</option>
+                  <option value="Tiệc cưới nhà trai (17/01)">Tiệc cưới nhà trai (17/01)</option>
+                  <option value="Tham dự cả hai">Tham dự cả hai</option>
+                </select>
+              </label>
+              <label class="ed-field">
+                <span>KHÁCH MỜI CỦA</span>
+                <select name="side">
+                  <option value="groom">Nhà Trai</option>
+                  <option value="bride">Nhà Gái</option>
+                </select>
+              </label>
+              <label class="ed-field">
+                <span>SỐ NGƯỜI</span>
+                <select name="guests">
+                  <option value="1">1 Người</option>
+                  <option value="2">2 Người</option>
+                  <option value="3">3 Người</option>
+                  <option value="4">4 Người</option>
+                  <option value="5+">5+ Người</option>
+                </select>
+              </label>
+            </div>
+
+            <label class="ed-field">
+              <span>LỜI NHẮN (TUỲ CHỌN)</span>
+              <textarea name="note" rows="3" placeholder="Gửi lời nhắn hoặc lưu ý (ăn chay, đi cùng bé...)" maxlength="400"></textarea>
+            </label>
+          </div>
+
+          <button class="btn-editorial btn-dark btn-full" type="submit">GỬI XÁC NHẬN</button>
+          <p class="form-msg" id="rsvpMsg"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- ===== SỔ LƯU BÚT ===== -->
+    <section id="wishes" class="section">
+      <div class="ed-head reveal">
+        <p class="micro-label">GUESTBOOK</p>
+        <h2 class="serif-title">Sổ Lưu Bút</h2>
+      </div>
+      <div class="wishes-wrap">
+        <form id="wishForm" class="ed-wish-form reveal">
+          <div class="ed-row">
+            <label class="ed-field">
+              <span>HỌ VÀ TÊN *</span>
+              <input name="name" id="wishNameInput" placeholder="Tên của bạn" required maxlength="60" />
+            </label>
+            <label class="ed-field">
+              <span>MỐI QUAN HỆ</span>
+              <select name="relation">
+                <option value="Bạn Dâu Rể">Bạn Dâu Rể</option>
+                <option value="Bạn Chú Rể">Bạn Chú Rể</option>
+                <option value="Bạn Cô Dâu">Bạn Cô Dâu</option>
+                <option value="Người thân">Người thân</option>
+              </select>
+            </label>
+          </div>
+          <label class="ed-field">
+            <span>GỢI Ý NHANH</span>
+            <select id="wishPresetSelect">
+              <option value="">Chọn mẫu lời chúc...</option>
+            </select>
+          </label>
+          <label class="ed-field">
+            <span>LỜI CHÚC *</span>
+            <textarea name="message" id="wishMessageInput" rows="4" placeholder="Viết lời chúc gửi đến Xuân Tú & Hồng Lan..." required maxlength="500"></textarea>
+          </label>
+          <button class="btn-editorial btn-dark btn-full" type="submit">GỬI LỜI CHÚC</button>
+        </form>
+        <div class="wish-list" id="wishList"></div>
+      </div>
+    </section>
+
+    <!-- ===== HỘP MỪNG CƯỚI ===== -->
+    <section id="gift" class="section section-stone">
+      <div class="ed-head reveal">
+        <p class="micro-label">WEDDING GIFT</p>
+        <h2 class="serif-title">Mừng Cưới Online</h2>
+        <p class="ed-quote">Tình cảm của Quý khách là món quà trân quý nhất đối với chúng tôi.</p>
+      </div>
+      <div class="gifts" id="gifts"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="monogram-ring monogram-light" aria-hidden="true"><span>T</span><em>&amp;</em><span>L</span></div>
+    <h2 class="footer-names"><span data-bind="groom.name"></span> <em>&amp;</em> <span data-bind="bride.name"></span></h2>
+    <p class="footer-sub">THANK YOU FOR CELEBRATING WITH US</p>
+    <p class="footer-date">17 . 01 . 2027 &mdash; SAIGON</p>
+  </footer>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" hidden>
+    <div class="lb-topbar">
+      <span class="lb-counter" id="lbCounter">01 / 10</span>
+      <button class="lb-close" aria-label="Đóng">&times;</button>
+    </div>
+    <button class="lb-prev" aria-label="Trước">&lsaquo;</button>
+    <figure class="lb-stage">
+      <img id="lbImg" alt="Ảnh cưới" />
+    </figure>
+    <button class="lb-next" aria-label="Sau">&rsaquo;</button>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="js/config.js?v=24"></script>
+  <script src="js/main.js?v=24"></script>
+</body>
+</html>
