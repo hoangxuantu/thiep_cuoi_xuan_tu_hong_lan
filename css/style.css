@@ -364,7 +364,7 @@ a { color: inherit; }
 .hero-bg {
   position: absolute; inset: 0;
   background-color: #2b2623;
-  background-image: url("../images/hero.jpg?v=24");
+  background-image: url("../images/hero.jpg?v=25");
   background-position: center 85%;
   background-size: cover;
   background-repeat: no-repeat;
@@ -952,12 +952,44 @@ a { color: inherit; }
 }
 .reception-body .ed-event-actions { margin-top: auto; }
 
-/* ===== Lịch Trình 01 / 02 Editorial Cards ===== */
+/* ===== Lịch Trình Hôn Lễ (1 ảnh chung cho Lễ Vu Quy & Lễ Thành Hôn) ===== */
 .ed-events-grid {
+  max-width: 960px; margin: 0 auto;
+}
+.events-shared-card {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: 0.92fr 1.08fr;
+  align-items: stretch;
+  background: var(--paper);
+  border: 1px solid var(--line-dark);
+  box-shadow: 0 18px 44px rgba(28, 26, 24, .06);
+}
+.events-shared-media {
+  position: relative;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  background: var(--stone);
+}
+.events-shared-media img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transition: transform .7s ease;
+}
+.events-shared-card:hover .events-shared-media img { transform: scale(1.03); }
+.events-shared-body {
+  padding: 2.2rem 2.3rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   gap: 2rem;
-  max-width: 920px; margin: 0 auto;
+}
+.ev-shared-item + .ev-shared-item {
+  border-top: 1px solid var(--line-dark);
+  padding-top: 1.8rem;
+}
+.ev-shared-item .ed-event-title {
+  margin: 0 0 .9rem;
 }
 .ed-event-card {
   background: var(--paper);
@@ -1355,14 +1387,16 @@ a { color: inherit; }
   .ticket-footer { flex-direction: column; text-align: center; padding: 1.5rem; }
   .ticket-actions { width: 100%; justify-content: center; }
   .receptions-grid { grid-template-columns: 1fr; max-width: 520px; }
+  .events-shared-card { grid-template-columns: 1fr; max-width: 520px; margin: 0 auto; }
+  .events-shared-body { padding: 1.8rem 1.5rem 2rem; gap: 1.6rem; }
   .ed-events-grid { grid-template-columns: 1fr; }
   .mag-chapter-head { grid-template-columns: 1fr; gap: .3rem; }
 }
 
 @media (max-width: 768px), (orientation: portrait) {
   .hero-bg {
-    background-image: url("../images/gallery-2.jpg?v=24");
-    background-position: center 45%;
+    background-image: url("../images/gallery-90.jpg?v=25");
+    background-position: center 72%;
   }
 }
 
