@@ -826,44 +826,46 @@ a { color: inherit; }
 .ticket-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
 
 /* =========================================================
-   THÔNG TIN TIỆC CƯỚI — 2 THIỆP MỜI (NHÀ GÁI & NHÀ TRAI)
+   THÔNG TIN TIỆC CƯỚI — 1 ẢNH CHUNG (gallery-7.jpg) CHO NHÀ GÁI & NHÀ TRAI
    ========================================================= */
 .receptions-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 2.2rem;
   max-width: 960px;
   margin: 0 auto;
 }
-.reception-card {
+.receptions-shared-card {
   background: var(--paper);
   border: 1px solid var(--line-dark);
   box-shadow: 0 18px 44px rgba(28, 26, 24, .06);
-  display: flex;
-  flex-direction: column;
+  overflow: hidden;
 }
-.reception-media {
+.receptions-shared-media {
   position: relative;
-  aspect-ratio: 2 / 3;
+  aspect-ratio: 3 / 2;
   overflow: hidden;
   background: var(--stone);
+  border-bottom: 1px solid var(--line);
 }
-.reception-media img {
+.receptions-shared-media img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 20%;
   transition: transform .7s ease;
 }
-.reception-card:hover .reception-media img { transform: scale(1.03); }
-.reception-media img.pos-groom { object-position: center top; }
-.reception-media img.pos-bride { object-position: center top; }
-
-.reception-body {
-  padding: 1.9rem 1.85rem 2rem;
+.receptions-shared-card:hover .receptions-shared-media img { transform: scale(1.025); }
+.receptions-shared-body {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.reception-col {
+  padding: 2.1rem 2.2rem 2.2rem;
   display: flex;
   flex-direction: column;
-  flex: 1;
 }
+.reception-col + .reception-col {
+  border-left: 1px solid var(--line);
+}
+.reception-col .ed-event-actions { margin-top: auto; }
 .reception-title {
   font-family: var(--serif);
   font-size: clamp(1.6rem, 2.5vw, 1.95rem);
@@ -1386,7 +1388,10 @@ a { color: inherit; }
   .mx-c3 { order: 5; }
   .ticket-footer { flex-direction: column; text-align: center; padding: 1.5rem; }
   .ticket-actions { width: 100%; justify-content: center; }
-  .receptions-grid { grid-template-columns: 1fr; max-width: 520px; }
+  .receptions-grid { max-width: 520px; }
+  .receptions-shared-body { grid-template-columns: 1fr; }
+  .reception-col { padding: 1.8rem 1.5rem 2rem; }
+  .reception-col + .reception-col { border-left: none; border-top: 1px solid var(--line-dark); }
   .events-shared-card { grid-template-columns: 1fr; max-width: 520px; margin: 0 auto; }
   .events-shared-body { padding: 1.8rem 1.5rem 2rem; gap: 1.6rem; }
   .ed-events-grid { grid-template-columns: 1fr; }

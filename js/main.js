@@ -15,6 +15,7 @@
   W.groom.portrait = asset(W.groom.portrait || W.groom.photo);
   W.bride.photo = asset(W.bride.photo);
   W.bride.portrait = asset(W.bride.portrait || W.bride.photo);
+  W.receptionsPhoto = asset(W.receptionsPhoto || "images/gallery-7.jpg");
   if (Array.isArray(W.receptions)) {
     W.receptions.forEach((r) => { if (r.photo) r.photo = asset(r.photo); });
   }
@@ -89,47 +90,50 @@
   $("#groomCard").innerHTML = coupleCardHTML(W.groom, "pos-groom", "THE GROOM");
   $("#brideCard").innerHTML = coupleCardHTML(W.bride, "pos-bride", "THE BRIDE");
 
-  /* ---------- Thông Tin Tiệc Cưới (Nhà Gái & Nhà Trai) ---------- */
+  /* ---------- Thông Tin Tiệc Cưới (1 ảnh gallery-7.jpg chung cho cả Nhà Gái & Nhà Trai) ---------- */
   if ($("#receptions") && Array.isArray(W.receptions)) {
-    $("#receptions").innerHTML = W.receptions.map((r) => `
-      <article class="reception-card reveal">
-        <div class="reception-media">
-          <img class="${esc(r.photoPos || "")}" src="${esc(r.photo)}" alt="${esc(r.title)}" loading="lazy">
+    const recColsHTML = W.receptions.map((r) => `
+      <div class="reception-col">
+        <span class="micro-label">${esc(r.kicker)}</span>
+        <h3 class="reception-title">${esc(r.title)}</h3>
+        <p class="reception-guest">Trân trọng kính mời <strong class="guest-inline">${esc(guest || "Quý khách")}</strong></p>
+
+        <div class="reception-date-row">
+          <span class="reception-date">${esc(r.date)}</span>
+          <span class="reception-weekday">${esc(r.weekday)}</span>
         </div>
-        <div class="reception-body">
-          <span class="micro-label">${esc(r.kicker)}</span>
-          <h3 class="reception-title">${esc(r.title)}</h3>
-          <p class="reception-guest">Trân trọng kính mời <strong class="guest-inline">${esc(guest || "Quý khách")}</strong></p>
 
-          <div class="reception-date-row">
-            <span class="reception-date">${esc(r.date)}</span>
-            <span class="reception-weekday">${esc(r.weekday)}</span>
+        <div class="reception-timeline">
+          <div class="rt-col">
+            <strong>${esc(r.welcome)}</strong>
+            <span>Đón khách</span>
           </div>
-
-          <div class="reception-timeline">
-            <div class="rt-col">
-              <strong>${esc(r.welcome)}</strong>
-              <span>Đón khách</span>
-            </div>
-            <div class="tl-bar" aria-hidden="true"><i></i></div>
-            <div class="rt-col rt-right">
-              <strong>${esc(r.start)}</strong>
-              <span>Khai tiệc</span>
-            </div>
-          </div>
-
-          <div class="reception-venue">
-            <span class="micro-label">ĐỊA ĐIỂM</span>
-            <strong>${esc(r.venue)}</strong>
-            <p>${esc(r.address)}</p>
-          </div>
-
-          <div class="ed-event-actions">
-            <a class="btn-editorial btn-dark" href="#rsvp" data-rsvp-event="${esc(r.eventName)}">Xác nhận</a>
-            ${r.map ? `<a class="btn-editorial btn-outline" href="${esc(r.map)}" target="_blank" rel="noopener">Bản đồ &#8599;</a>` : ""}
+          <div class="tl-bar" aria-hidden="true"><i></i></div>
+          <div class="rt-col rt-right">
+            <strong>${esc(r.start)}</strong>
+            <span>Khai tiệc</span>
           </div>
         </div>
-      </article>`).join("");
+
+        <div class="reception-venue">
+          <span class="micro-label">ĐỊA ĐIỂM</span>
+          <strong>${esc(r.venue)}</strong>
+          <p>${esc(r.address)}</p>
+        </div>
+
+        <div class="ed-event-actions">
+          <a class="btn-editorial btn-dark" href="#rsvp" data-rsvp-event="${esc(r.eventName)}">Xác nhận</a>
+          ${r.map ? `<a class="btn-editorial btn-outline" href="${esc(r.map)}" target="_blank" rel="noopener">Bản đồ &#8599;</a>` : ""}
+        </div>
+      </div>`).join("");
+
+    $("#receptions").innerHTML = `
+      <article class="receptions-shared-card reveal">
+        <div class="receptions-shared-media">
+          <img src="${esc(W.receptionsPhoto)}" alt="Tiệc Cưới Nhà Gái & Nhà Trai" loading="lazy">
+        </div>
+        <div class="receptions-shared-body">${recColsHTML}</div>
+      </article>`;
   }
 
   /* ---------- Lịch Trình Hôn Lễ (1 ảnh chung khoe nhẫn cho Lễ Vu Quy & Lễ Thành Hôn) ---------- */

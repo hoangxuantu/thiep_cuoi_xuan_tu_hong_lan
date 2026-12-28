@@ -3,7 +3,7 @@
    ========================================================= */
 window.WEDDING = {
   // Tăng số này mỗi khi thay ảnh/nhạc để khách luôn thấy bản mới nhất
-  version: "25",
+  version: "26",
   coupleBanner: "images/gallery-6.jpg",
   groom: {
     name: "Xuân Tú",
@@ -33,16 +33,14 @@ window.WEDDING = {
   heroImageMobile: "images/gallery-90.jpg",
   quote: "Tình yêu không phải là nhìn nhau, mà là cùng nhau nhìn về một hướng.",
 
-  // Thông tin tiệc cưới (2 thiệp mời dự tiệc: Nhà gái & Nhà trai)
+  // Thông tin tiệc cưới (dùng chung 1 ảnh gallery-7.jpg cho cả 2 thiệp mời tiệc cưới)
+  receptionsPhoto: "images/gallery-7.jpg",
   receptions: [
     {
       id: "bride-party",
-      index: "01",
       kicker: "BRIDE'S RECEPTION · NHÀ GÁI",
       title: "Tiệc Cưới Nhà Gái",
       eventName: "Tiệc Cưới Nhà Gái",
-      photo: "images/bride.jpg",
-      photoPos: "pos-bride",
       date: "09 . 01 . 2027",
       weekday: "Thứ Bảy",
       welcome: "10:30",
@@ -53,12 +51,9 @@ window.WEDDING = {
     },
     {
       id: "groom-party",
-      index: "02",
       kicker: "GROOM'S RECEPTION · NHÀ TRAI",
       title: "Tiệc Cưới Nhà Trai",
       eventName: "Tiệc Cưới Nhà Trai",
-      photo: "images/groom.jpg",
-      photoPos: "pos-groom",
       date: "17 . 01 . 2027",
       weekday: "Chủ Nhật",
       welcome: "11:00",
@@ -92,18 +87,18 @@ window.WEDDING = {
     },
   ],
 
-  // Khoảnh khắc của chúng mình (10 ảnh chưa từng xuất hiện ở các mục trên, khớp đúng tỷ lệ gốc)
+  // Khoảnh khắc của chúng mình (10 ảnh xáo trộn xen kẽ cổ điển, không gian xanh, nắng chân cầu, studio — KHÔNG trùng ảnh các mục trên)
   gallery: [
-    { src: "images/gallery-6.jpg", span: "w6", mspan: "m2", aspect: "land" },
-    { src: "images/gallery-7.jpg", span: "w6", mspan: "m2", aspect: "land" },
-    { src: "images/gallery-91.jpg", span: "w6", mspan: "m1", aspect: "port" },
-    { src: "images/gallery-23.jpg", span: "w6", mspan: "m1", aspect: "port", stagger: true },
-    { src: "images/gallery-5.jpg", span: "w4", mspan: "m1", aspect: "port" },
-    { src: "images/gallery-4.jpg", span: "w4", mspan: "m1", aspect: "port", stagger: true },
-    { src: "images/gallery-1.jpg", span: "w4", mspan: "m2", aspect: "port" },
+    { src: "images/gallery-6.jpg", span: "w12", mspan: "m2", aspect: "land", matted: true },
     { src: "images/gallery-10.jpg", span: "w4", mspan: "m1", aspect: "port" },
-    { src: "images/gallery-11.jpg", span: "w4", mspan: "m1", aspect: "port", stagger: true },
+    { src: "images/gallery-91.jpg", span: "w4", mspan: "m1", aspect: "port", stagger: true },
     { src: "images/gallery-14.jpg", span: "w4", mspan: "m2", aspect: "port" },
+    { src: "images/gallery-4.jpg", span: "w4", mspan: "m1", aspect: "port" },
+    { src: "images/gallery-11.jpg", span: "w4", mspan: "m1", aspect: "port", stagger: true },
+    { src: "images/gallery-23.jpg", span: "w4", mspan: "m2", aspect: "port" },
+    { src: "images/gallery-9.jpg", span: "w4", mspan: "m1", aspect: "port" },
+    { src: "images/gallery-5.jpg", span: "w4", mspan: "m1", aspect: "port", stagger: true },
+    { src: "images/gallery-1.jpg", span: "w4", mspan: "m2", aspect: "port" },
   ],
 
   // Hộp mừng cưới (chỉ hiển thị QR và tên)
