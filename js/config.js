@@ -3,7 +3,7 @@
    ========================================================= */
 window.WEDDING = {
   // Tăng số này mỗi khi thay ảnh/nhạc để khách luôn thấy bản mới nhất
-  version: "24",
+  version: "25",
   coupleBanner: "images/gallery-6.jpg",
   groom: {
     name: "Xuân Tú",
@@ -30,7 +30,7 @@ window.WEDDING = {
   weddingDate: "2027-01-17T11:00:00+07:00",
   lunarDate: "Tức ngày 10 tháng Chạp năm Bính Ngọ",
   heroImage: "images/hero.jpg",
-  heroImageMobile: "images/gallery-2.jpg",
+  heroImageMobile: "images/gallery-90.jpg",
   quote: "Tình yêu không phải là nhìn nhau, mà là cùng nhau nhìn về một hướng.",
 
   // Thông tin tiệc cưới (2 thiệp mời dự tiệc: Nhà gái & Nhà trai)
@@ -49,7 +49,7 @@ window.WEDDING = {
       start: "11:00",
       venue: "Tư Gia Nhà Gái",
       address: "Thôn Hạnh Trí 2, xã Ninh Sơn, tỉnh Khánh Hòa",
-      map: "https://maps.google.com/?q=" + encodeURIComponent("Hạnh Trí 2, Ninh Sơn, Ninh Thuận"),
+      map: "https://maps.app.goo.gl/T9aV3uxP1PTMBECQ6",
     },
     {
       id: "groom-party",
@@ -69,26 +69,21 @@ window.WEDDING = {
     },
   ],
 
-  // Lịch trình tổ chức tiệc (Lễ Vu Quy & Lễ Thành Hôn)
+  // Lịch trình hôn lễ (dùng chung 1 ảnh khoe nhẫn cho cả Lễ Vu Quy & Lễ Thành Hôn)
+  eventsPhoto: "images/gallery-15.jpg",
   events: [
     {
       id: "vu-quy",
-      index: "01",
       title: "Lễ Vu Quy",
-      side: "Tư Gia Nhà Gái",
-      photo: "images/gallery-5.jpg",
-      datetime: "2027-01-09T08:30:00+07:00",
-      timeLabel: "08:30 Thứ Bảy, ngày 09/01/2027",
+      datetime: "2027-01-09T10:00:00+07:00",
+      timeLabel: "10:00 Thứ Bảy, ngày 09/01/2027",
       venue: "Tư Gia Nhà Gái",
       address: "Thôn Hạnh Trí 2, xã Ninh Sơn, tỉnh Khánh Hòa",
-      map: "https://maps.google.com/?q=" + encodeURIComponent("Hạnh Trí 2, Ninh Sơn, Ninh Thuận"),
+      map: "https://maps.app.goo.gl/T9aV3uxP1PTMBECQ6",
     },
     {
       id: "thanh-hon",
-      index: "02",
       title: "Lễ Thành Hôn",
-      side: "Tư Gia Nhà Trai",
-      photo: "images/gallery-15.jpg",
       datetime: "2027-01-17T08:00:00+07:00",
       timeLabel: "08:00 Chủ Nhật, ngày 17/01/2027",
       venue: "Tư Gia Nhà Trai",
@@ -97,18 +92,18 @@ window.WEDDING = {
     },
   ],
 
-  // Một số hình ảnh cưới của chúng mình (10 ảnh chọn lọc, khớp đúng tỷ lệ gốc, không cắt người/đầu)
+  // Khoảnh khắc của chúng mình (10 ảnh chưa từng xuất hiện ở các mục trên, khớp đúng tỷ lệ gốc)
   gallery: [
-    { src: "images/hero.jpg", span: "w6", mspan: "m2", aspect: "land" },
     { src: "images/gallery-6.jpg", span: "w6", mspan: "m2", aspect: "land" },
-    { src: "images/gallery-1.jpg", span: "w4", mspan: "m1", aspect: "port" },
-    { src: "images/gallery-2.jpg", span: "w4", mspan: "m1", aspect: "port", stagger: true },
-    { src: "images/gallery-5.jpg", span: "w4", mspan: "m2", aspect: "port" },
-    { src: "images/gallery-7.jpg", span: "w12", mspan: "m2", aspect: "land", matted: true },
-    { src: "images/gallery-4.jpg", span: "w6", mspan: "m1", aspect: "port" },
-    { src: "images/gallery-10.jpg", span: "w6", mspan: "m1", aspect: "port", stagger: true },
-    { src: "images/gallery-11.jpg", span: "w6", mspan: "m1", aspect: "port" },
-    { src: "images/gallery-15.jpg", span: "w6", mspan: "m1", aspect: "port" },
+    { src: "images/gallery-7.jpg", span: "w6", mspan: "m2", aspect: "land" },
+    { src: "images/gallery-91.jpg", span: "w6", mspan: "m1", aspect: "port" },
+    { src: "images/gallery-23.jpg", span: "w6", mspan: "m1", aspect: "port", stagger: true },
+    { src: "images/gallery-5.jpg", span: "w4", mspan: "m1", aspect: "port" },
+    { src: "images/gallery-4.jpg", span: "w4", mspan: "m1", aspect: "port", stagger: true },
+    { src: "images/gallery-1.jpg", span: "w4", mspan: "m2", aspect: "port" },
+    { src: "images/gallery-10.jpg", span: "w4", mspan: "m1", aspect: "port" },
+    { src: "images/gallery-11.jpg", span: "w4", mspan: "m1", aspect: "port", stagger: true },
+    { src: "images/gallery-14.jpg", span: "w4", mspan: "m2", aspect: "port" },
   ],
 
   // Hộp mừng cưới (chỉ hiển thị QR và tên)
@@ -128,7 +123,7 @@ window.WEDDING = {
   ],
 
   // Nhạc nền (.mp3 tương thích 100% Chrome, Safari, Zalo, Facebook & WebView)
-  music: "music/beautiful-in-white.mp3",
+  music: "music/Westlife-Beautiful-in-white-_Lyrics_.mp3",
 
   // (Tuỳ chọn) URL Google Apps Script để lưu RSVP & lời chúc vào Google Sheets.
   // Để trống => lưu tạm trên trình duyệt (localStorage).

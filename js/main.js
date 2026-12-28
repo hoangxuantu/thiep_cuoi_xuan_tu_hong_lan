@@ -18,6 +18,7 @@
   if (Array.isArray(W.receptions)) {
     W.receptions.forEach((r) => { if (r.photo) r.photo = asset(r.photo); });
   }
+  W.eventsPhoto = asset(W.eventsPhoto || "images/gallery-15.jpg");
   W.events.forEach((e) => { if (e.photo) e.photo = asset(e.photo); });
   W.galleryItems = (W.gallery || []).map((it) =>
     typeof it === "string" ? { src: asset(it) } : { ...it, src: asset(it.src) }
@@ -94,7 +95,6 @@
       <article class="reception-card reveal">
         <div class="reception-media">
           <img class="${esc(r.photoPos || "")}" src="${esc(r.photo)}" alt="${esc(r.title)}" loading="lazy">
-          <span class="ed-event-index">No. ${esc(r.index)}</span>
         </div>
         <div class="reception-body">
           <span class="micro-label">${esc(r.kicker)}</span>
@@ -132,37 +132,35 @@
       </article>`).join("");
   }
 
-  /* ---------- Lịch Trình Tổ Chức Tiệc (No. 01 Lễ Vu Quy & No. 02 Lễ Thành Hôn) ---------- */
-  $("#events").innerHTML = W.events.map((e, idx) => {
+  /* ---------- Lịch Trình Hôn Lễ (1 ảnh chung khoe nhẫn cho Lễ Vu Quy & Lễ Thành Hôn) ---------- */
+  const eventsItemsHTML = W.events.map((e) => {
     const d = new Date(e.datetime);
     const timeVal = e.timeLabel || `${fmtTimeColon(d)} — ${WEEKDAYS[d.getDay()]}, ${fmtSpacedDate(d)}`;
-    const photo = e.photo || W.coupleBanner;
-    const num = e.index || pad(idx + 1);
-    return `<article class="ed-event-card reveal">
-      <div class="ed-event-media">
-        <img class="ev-pos-${idx}" src="${esc(photo)}" alt="${esc(e.title)}" loading="lazy">
-        <span class="ed-event-index">No. ${esc(num)}</span>
-      </div>
-      <div class="ed-event-content">
-        <span class="micro-label">${esc(e.side)}</span>
-        <h4 class="ed-event-title">${esc(e.title)}</h4>
-        <div class="ed-spec-list">
-          <div class="ed-spec-row">
-            <span class="ed-spec-key">THỜI GIAN</span>
-            <div class="ed-spec-val">${esc(timeVal)}</div>
-          </div>
-          <div class="ed-spec-row">
-            <span class="ed-spec-key">ĐỊA ĐIỂM</span>
-            <div class="ed-spec-val">${esc(e.venue)}<small>${esc(e.address)}</small></div>
-          </div>
+    return `<div class="ev-shared-item">
+      <h4 class="ed-event-title">${esc(e.title)}</h4>
+      <div class="ed-spec-list">
+        <div class="ed-spec-row">
+          <span class="ed-spec-key">THỜI GIAN</span>
+          <div class="ed-spec-val">${esc(timeVal)}</div>
         </div>
-        <div class="ed-event-actions">
-          <a class="btn-editorial btn-dark" href="#rsvp" data-rsvp-event="${esc(e.title)}">Xác nhận</a>
-          ${e.map ? `<a class="btn-editorial btn-outline" href="${esc(e.map)}" target="_blank" rel="noopener">Bản đồ &#8599;</a>` : ""}
+        <div class="ed-spec-row">
+          <span class="ed-spec-key">ĐỊA ĐIỂM</span>
+          <div class="ed-spec-val">${esc(e.venue)}<small>${esc(e.address)}</small></div>
         </div>
       </div>
-    </article>`;
+      <div class="ed-event-actions">
+        <a class="btn-editorial btn-dark" href="#rsvp" data-rsvp-event="${esc(e.title)}">Xác nhận</a>
+        ${e.map ? `<a class="btn-editorial btn-outline" href="${esc(e.map)}" target="_blank" rel="noopener">Bản đồ &#8599;</a>` : ""}
+      </div>
+    </div>`;
   }).join("");
+
+  $("#events").innerHTML = `<article class="events-shared-card reveal">
+    <div class="events-shared-media">
+      <img src="${esc(W.eventsPhoto)}" alt="Lễ Vu Quy & Lễ Thành Hôn" loading="lazy">
+    </div>
+    <div class="events-shared-body">${eventsItemsHTML}</div>
+  </article>`;
 
   document.addEventListener("click", (ev) => {
     const btn = ev.target.closest("[data-rsvp-event]");
