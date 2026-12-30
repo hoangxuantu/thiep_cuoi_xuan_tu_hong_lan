@@ -1258,6 +1258,50 @@ a { color: inherit; }
   background: var(--ink); color: var(--bg); border-color: var(--ink);
 }
 .form-msg { text-align: center; color: var(--ink); font-family: var(--serif); font-style: italic; font-size: 1.15rem; min-height: 1.2em; }
+.rsvp-success-box {
+  background: #f5f2ec;
+  border: 1px solid var(--bronze);
+  border-left: 3px solid var(--bronze);
+  padding: 1.15rem 1.25rem;
+  text-align: center;
+  animation: fadeInUp .35s ease;
+}
+.rsvp-success-box[hidden] { display: none; }
+.rsvp-success-head {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  margin-bottom: .35rem;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 1.32rem;
+}
+.rsvp-check {
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  background: var(--bronze);
+  color: #fff;
+  font-family: var(--sans);
+  font-size: .78rem;
+  font-weight: 700;
+  display: inline-grid;
+  place-items: center;
+}
+.rsvp-success-box p {
+  font-size: .9rem;
+  color: var(--charcoal);
+  line-height: 1.6;
+}
+.rsvp-success-box small {
+  display: block;
+  margin-top: .45rem;
+  font-size: .78rem;
+  color: var(--muted);
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
 
 /* Guestbook */
 .wishes-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 2.2rem; align-items: start; }

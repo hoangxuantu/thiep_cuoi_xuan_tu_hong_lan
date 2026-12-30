@@ -295,15 +295,42 @@
 
   rsvpForm.addEventListener("submit", async (e) => {
     e.preventDefault();
+    const submitBtn = $("#rsvpSubmitBtn");
+    const msgBox = $("#rsvpMsg");
     const data = Object.fromEntries(new FormData(e.target));
+    const guestName = (data.name || "").trim();
+
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = "ĐANG GỬI...";
+    }
+
     await save("rsvp", data);
-    const msg = data.attend === "no"
-      ? `Cảm ơn ${data.name} đã phản hồi. Hẹn gặp bạn dịp gần nhất!`
-      : `Cảm ơn ${data.name}. Hẹn gặp bạn tại ngày vui của chúng mình!`;
-    $("#rsvpMsg").textContent = msg;
+
+    const summary = data.attend === "no"
+      ? `Cảm ơn <strong>${esc(guestName)}</strong> đã phản hồi. Hẹn gặp bạn dịp gần nhất!`
+      : `Cảm ơn <strong>${esc(guestName)}</strong> đã xác nhận tham dự <strong>${esc(data.event || "")}</strong> (${esc(data.guests || "1")} người). Hẹn gặp bạn tại ngày vui của chúng mình!`;
+
+    if (msgBox) {
+      msgBox.innerHTML = `
+        <div class="rsvp-success-head">
+          <span class="rsvp-check" aria-hidden="true">&#10003;</span>
+          <strong>Xác nhận thành công!</strong>
+        </div>
+        <p>${summary}</p>
+        <small>Thiệp mời chung nhóm? Thành viên tiếp theo có thể điền tên và gửi xác nhận ngay bên trên.</small>`;
+      msgBox.hidden = false;
+    }
+
+    toast("✓ Đã gửi xác nhận thành công!");
     e.target.reset();
     syncRsvpAttend();
-    if (guest && $("#rsvpNameInput")) $("#rsvpNameInput").value = guest;
+    // Xóa trống ô tên để thành viên tiếp theo trong nhóm gửi xác nhận dễ dàng
+    if ($("#rsvpNameInput")) $("#rsvpNameInput").value = "";
+    if (submitBtn) {
+      submitBtn.disabled = false;
+      submitBtn.textContent = "GỬI XÁC NHẬN";
+    }
   });
 
   /* ---------- Wishes ---------- */
