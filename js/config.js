@@ -3,7 +3,7 @@
    ========================================================= */
 window.WEDDING = {
   // Tăng số này mỗi khi thay ảnh/nhạc để khách luôn thấy bản mới nhất
-  version: "27",
+  version: "28",
   coupleBanner: "images/gallery-6.jpg",
   groom: {
     name: "Xuân Tú",
@@ -83,7 +83,7 @@ window.WEDDING = {
       timeLabel: "08:00 Chủ Nhật, ngày 17/01/2027",
       venue: "Tư Gia Nhà Trai",
       address: "59/19 Đường 9, P. Thủ Đức, TP. Hồ Chí Minh",
-      map: "https://maps.google.com/?q=" + encodeURIComponent("59/19 Đường 9, Thủ Đức, Hồ Chí Minh"),
+      map: "https://maps.app.goo.gl/aNjmJAaRJcWmAz3f8",
     },
   ],
 
